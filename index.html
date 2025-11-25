@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>SOS Imprensa — 30 anos</title>
+
+<!-- Google Fonts: Oswald + Open Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- TeX Gyre Term (web safe fallback via Linux Libertine/Times if unavailable) -->
+<style>
+@font-face {
+    font-family: "TeXGyreTerm";
+    src: local("TeXGyreTerm"), local("TeX Gyre Term"), local("TeX-Gyre-Term"),
+         url("https://fonts.cdnfonts.com/s/14885/texgyretermes-regular.woff") format("woff");
+}
+</style>
+
+<style>
+/* ------------------------------------------------------------
+   VARIÁVEIS GERAIS E RESET
+------------------------------------------------------------- */
+:root{
+  --bg:#fafafa;
+  --card:#ffffff;
+  --muted:#6b6b6b;
+  --accent:#9f0732;
+  --accent2:#d94f4f;
+  --shadow:0 6px 18px rgba(0,0,0,0.08);
+  --radius:14px;
+  font-family:"Open Sans", sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background-color: #f0e6da;
+  color:#222;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  background-image:url('/mnt/data/Apresentação da nova IDV do SOS.pdf');
+  background-size:200%;
+  background-repeat:no-repeat;
+  background-position:top center;
+}
+
+/* ------------------------------------------------------------
+   CABEÇALHO VISUAL ("hero topo" com imagem 30 anos)
+------------------------------------------------------------- */
+.header-visual{
+  width:100%;
+  height:240px;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#000000;
+  padding:20px;
+}
+
+.header-visual h1{
+  font-family:"Oswald",sans-serif;
+  font-size:clamp(60px,5vw,58px);
+  text-shadow:0 4px 16px rgba(0,0,0,0.45);
+  letter-spacing:1px;
+}
+
+/* ------------------------------------------------------------
+   HEADER FIXO
+------------------------------------------------------------- */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  backdrop-filter:blur(8px) saturate(140%);
+  background:rgba(255,255,255,0.76);
+  border-bottom:1px solid rgba(0,0,0,0.05);
+  box-shadow:0 4px 14px rgba(0,0,0,0.04);
+}
+
+.header-inner{
+  max-width:1150px;
+  margin:auto;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+/* LOGO SIMPLES */
+.logo-box{
+  width:54px;
+  height:54px;
+  border-radius:12px;
+  background-image:url('/mnt/data/Apresentação da nova IDV do SOS.pdf');
+  background-size:cover;
+  background-position:center;
+  box-shadow:var(--shadow);
+}
+
+.brand-text{
+  font-family:"Oswald";
+  font-size:1.1rem;
+  font-weight:700;
+  letter-spacing:0.5px;
+}
+
+/* MENU DESKTOP */
+.nav-wrapper {
+  flex: 1;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.main-nav{
+  margin-left:auto;
+  display:flex;
+  gap:12px;
+}
+
+.main-nav a{
+  display:inline-block;
+  padding:8px 12px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:600;
+  color:var(--muted);
+  transition:0.18s ease;
+  white-space: nowrap;
+}
+
+.main-nav a:hover{
+  color:var(--accent);
+  transform:translateY(-3px);
+}
+
+.main-nav a.cta{
+  background:linear-gradient(90deg,var(--accent),#1f457f);
+  color:#fff!important;
+  box-shadow:0 8px 20px rgba(44,90,160,0.18);
+}
+
+/* MENU MOBILE */
+.menu-toggle{
+  display:none;
+  background:none;
+  border:0;
+  font-size:26px;
+}
+
+.mobile-menu{
+  display:none;
+  flex-direction:column;
+  gap:8px;
+  padding:16px;
+  background:rgba(255,255,255,0.85);
+}
+
+.mobile-menu a{
+  padding:10px 0;
+  border-bottom:1px solid rgba(0,0,0,0.07);
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:600;
+}
+
+/* ------------------------------------------------------------
+   HERO PRINCIPAL
+------------------------------------------------------------- */
+.hero{
+  max-width:1150px;
+  margin:0 auto;
+  padding:60px 20px;
+  display:flex;
+  align-items:center;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+.hero-left{flex:1;}
+.hero-right{flex:1;display:flex;justify-content:center;}
+
+/* Títulos e subtítulos */
+h2,h3,h4,h5,h6{
+  font-family:"Oswald",sans-serif;
+}
+
+h1{ font-family:"Oswald",sans-serif; }
+.subhead{
+  font-family:"TeXGyreTerm","Times New Roman",serif;
+  font-size:1.1rem;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+/* CTA */
+.btn{
+  display:inline-block;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:700;
+  text-decoration:none;
+  border:1px solid rgba(0,0,0,0.05);
+  transition:0.18s ease-in-out;
+}
+.btn:hover{transform:translateY(-4px);}
+.btn.primary{
+  background:linear-gradient(90deg,var(--accent),#1f457f);
+  color:#fff;
+}
+.btn.ghost{color:var(--accent);background:#fff;}
+
+/* ------------------------------------------------------------
+   SECTION GERAL
+------------------------------------------------------------- */
+.section{
+  padding:60px 20px;
+  max-width:1150px;
+  margin:auto;
+}
+
+.stats-grid{
+  margin-top:24px;
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.stat-card{
+  flex:1;
+  min-width:200px;
+  background:var(--card);
+  padding:20px;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+.stat-num{
+  font-family:"Oswald";
+  font-size:32px;
+  color:var(--accent);
+}
+.stat-text{ color:var(--muted); }
+
+/* ------------------------------------------------------------
+   FOOTER
+------------------------------------------------------------- */
+.site-footer{
+  background:rgba(255,255,255,0.9);
+  margin-top:60px;
+  padding:24px 20px;
+  border-top:1px solid rgba(0,0,0,0.05);
+}
+
+.footer-inner{
+  max-width:1150px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.footer-nav a{
+  margin-left:12px;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:0.95rem;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVIDADE
+------------------------------------------------------------- */
+@media(max-width:900px){
+  .main-nav{display:none;}
+  .menu-toggle{display:block;margin-left:auto;}
+  .mobile-menu{display:flex;}
+  .hero{flex-direction:column;}
+}
+</style>
+
+</head>
+<body>
+
+<!-- =======================================
+     CABEÇALHO VISUAL
+======================================= -->
+<div class="header-visual">
+  <img src="logo.png" style="width: 20%; max-width:20%; height: auto; margin-right: 50%;">
+  <h1>30 anos</h1>
+</div>
+
+<!-- =======================================
+     HEADER FIXO
+======================================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-box"></div>
+  <div class="nav-wrapper">
+    <nav class="main-nav">
+      <a href="#sobre">Sobre</a>
+      <a href="#programacao">Programação</a>
+      <a href="#inscricoes">Inscrições</a>
+      <a href="#linha">Linha do Tempo</a>
+      <a href="#convidados">Convidados</a>
+      <a href="#acervo">Acervo</a>
+      <a href="#materiais">Materiais</a>
+      <a href="#organizacao">Organização</a>
+      <a href="#local">Local</a>
+      <a href="#contato" class="cta">Contato</a>
+    </nav>
+    </div>
+
+    <button class="menu-toggle">☰</button>
+  </div>
+
+  <div class="mobile-menu">
+    <a href="#sobre">Sobre</a>
+    <a href="#programacao">Programação</a>
+    <a href="#inscricoes">Inscrições</a>
+    <a href="#linha">Linha do Tempo</a>
+    <a href="#convidados">Convidados</a>
+    <a href="#acervo">Acervo</a>
+    <a href="#materiais">Materiais</a>
+    <a href="#organizacao">Organização</a>
+    <a href="#local">Local</a>
+    <a href="#contato">Contato</a>
+  </div>
+</header>
+
+<!-- =======================================
+     HERO / DOBRA
+======================================= -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="subhead">SOS Imprensa — celebração e reflexão</span>
+    <h1 style="font-family:Oswald;font-size:clamp(30px,4vw,50px);margin-bottom:10px;">
+      30 anos de observatório da mídia
+    </h1>
+
+    <p class="subhead">12–14 de Setembro · FAC/UnB · Brasília</p>
+
+    <div style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="#inscricoes" class="btn primary">Inscreva-se</a>
+      <a href="#programacao" class="btn ghost">Ver programação</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- Barras editoriais minimalistas -->
+    <div style="display:flex;flex-direction:column;gap:14px;width:80%;">
+      <div style="height:22px;border-radius:12px;background:rgba(44,90,160,0.1);"></div>
+      <div style="height:22px;border-radius:12px;background:rgba(217,79,79,0.1);"></div>
+      <div style="height:22px;border-radius:12px;background:rgba(44,90,160,0.06);"></div>
+      <div style="height:22px;border-radius:12px;background:rgba(0,0,0,0.05);"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================
+     SOBRE
+======================================= -->
+<section id="sobre" class="section">
+  <h2>Sobre os 30 anos</h2>
+  <p class="subhead">
+    Três décadas de pesquisa, análise crítica e formação sobre a mídia brasileira.
+  </p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">30</div>
+      <div class="stat-text">Anos de atividade</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">+200</div>
+      <div class="stat-text">Pesquisas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">+150</div>
+      <div class="stat-text">Eventos</div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================
+     FOOTER
+======================================= -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Faculdade de Comunicação — UnB<br>SOS Imprensa</p>
+    <div class="footer-nav">
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+</footer>
+
+<!-- =======================================
+     JS INLINE
+======================================= -->
+<script>
+// menu mobile
+const menuBtn = document.querySelector(".menu-toggle");
+const mobileMenu = document.querySelector(".mobile-menu");
+
+menuBtn.addEventListener("click",()=>{
+  const visible = mobileMenu.style.display === "flex";
+  mobileMenu.style.display = visible ? "none" : "flex";
+});
+
+function checkMenuOverflow() {
+  const navWrapper = document.querySelector('.nav-wrapper');
+  const nav = document.querySelector('.main-nav');
+  const toggle = document.querySelector('.menu-toggle');
+
+  if (!navWrapper || !nav || !toggle) return;
+
+  // Se o conteúdo interno for maior que a área visível → overflow
+  const isOverflowing = nav.scrollWidth > navWrapper.clientWidth;
+
+  if (isOverflowing) {
+    nav.style.display = "none";          // esconde menu desktop
+    toggle.style.display = "block";      // mostra botão hamburger
+  } else {
+    nav.style.display = "flex";          // mostra menu desktop
+    toggle.style.display = "none";       // esconde hamburger
+    document.querySelector(".mobile-menu").style.display = "none";
+  }
+}
+
+// checar no carregamento
+window.addEventListener("load", checkMenuOverflow);
+
+// checar quando redimensionar
+window.addEventListener("resize", checkMenuOverflow);
+
+</script>
+
+</body>
+</html>
